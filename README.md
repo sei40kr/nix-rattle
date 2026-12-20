@@ -18,6 +18,23 @@ Only `x86_64-linux` is supported, because upstream targets x86-64 Linux with mus
 nix build github:sei40kr/nix-rattle
 ```
 
+## Use the binary cache
+
+[nix-rattle.cachix.org](https://app.cachix.org/cache/nix-rattle) holds the packages, so you can skip the bootstrap. The flake's `nixConfig` names the cache, and Nix asks whether to use it on the first build. If your user is not in `trusted-users`, add the cache to your system configuration instead:
+
+```nix
+nix.settings = {
+	extra-substituters = [ "https://nix-rattle.cachix.org" ];
+	extra-trusted-public-keys = [ "nix-rattle.cachix.org-1:DLpG0L2o4KSKXXYTeS3gtrqdlobe1C5M1LgXzyFCzrc=" ];
+};
+```
+
+To push new builds to the cache, you need a write token for it:
+
+```sh
+nix build .#antt .#rattle-stage1 .#rattle --no-link --print-out-paths | nix run nixpkgs#cachix -- push nix-rattle
+```
+
 ## Use the agent skills
 
 The skills follow the Agent Skills format. Link each folder into your agent's skills folder. For Claude Code:

@@ -14,6 +14,13 @@
     };
   };
 
+  nixConfig = {
+    extra-substituters = [ "https://nix-rattle.cachix.org" ];
+    extra-trusted-public-keys = [
+      "nix-rattle.cachix.org-1:DLpG0L2o4KSKXXYTeS3gtrqdlobe1C5M1LgXzyFCzrc="
+    ];
+  };
+
   outputs =
     {
       nixpkgs,
